@@ -199,3 +199,107 @@
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ===== Clarão usado nas explosões ===== */
+.fx-clarao {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #fff 0%, rgba(255, 209, 102, 0.85) 30%, rgba(255, 159, 28, 0) 75%);
+  pointer-events: none;
+}
+
+/* ===== Meteoro: a "cabeça" fica na ponta direita, o rastro para trás ===== */
+.fx-meteoro {
+  position: absolute;
+  width: 190px;
+  height: 18px;
+  margin: -9px 0 0 -190px;
+  transform-origin: right center;
+  border-radius: 999px;
+  background: linear-gradient(to right, transparent, rgba(255, 107, 53, 0.55) 55%, #ffd166 85%, #fff);
+  filter: drop-shadow(0 0 12px #ff9f1c);
+}
+
+.fx-meteoro::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 20%, #ffd166 50%, #ff6b35 100%);
+}
+
+/* ===== Tanque ===== */
+.fx-tanque {
+  position: absolute;
+  width: 120px;
+  height: 70px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+
+.fx-tanque svg {
+  overflow: visible;
+}
+
+.fx-canhao {
+  transform-box: view-box;
+  transform-origin: 60px 25px;
+}
+
+.fx-projetil {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow: 0 0 10px #ff9f1c, 0 0 20px #ff6b35;
+}
+
+/* ===== Motocross ===== */
+.fx-moto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ===== Dinossauro ===== */
+.fx-ondulacao {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid rgba(168, 218, 220, 0.6);
+}
+
+.fx-dino {
+  position: absolute;
+  left: 0;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* ===== Buraco negro ===== */
+.fx-buraco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%; /* centraliza sem usar transform, que fica livre para a animação */
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #000 0 38%, transparent 40%),
+    conic-gradient(from 0deg, #ffd166, #ff6b35, #fff6, #ffd166, #ff9f1c, #fff, #ffd166);
+  box-shadow: 0 0 25px rgba(255, 159, 28, 0.7), 0 0 60px rgba(255, 107, 53, 0.4);
+  animation: fx-girar 0.8s linear infinite;
+}
+
+@keyframes fx-girar {
+  to { rotate: 360deg; }
+}

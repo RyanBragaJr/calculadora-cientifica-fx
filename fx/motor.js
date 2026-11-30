@@ -230,6 +230,11 @@ window.CalcFX = (() => {
         if (config.sons) CalcFXSons.tocar(nome);
       },
 
+      // Mensagem curta embaixo da calculadora (a mesma dos easter eggs)
+      balao(mensagem) {
+        mostrarBalao(mensagem);
+      },
+
       _limpar() {
         controle.abort();
         animacoes.forEach((a) => a.cancel());
