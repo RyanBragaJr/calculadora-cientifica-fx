@@ -86,6 +86,7 @@ window.CalcFX = (() => {
       return;
     }
 
+    limparResiduos();
     const fx = criarKit(dados, revelarResultado);
     execucaoAtual = fx;
     elExpressao.textContent = dados.expressao;
@@ -110,7 +111,17 @@ window.CalcFX = (() => {
     execucaoAtual = null;
     fx.revelar();
     fx._limpar();
+    limparResiduos();
     if (!fx.erro && config.animacoes) mostrarEasterEgg(fx);
+  }
+
+  // Rede de segurança: tira do visor qualquer elemento ou classe "fx-" que tenha sobrado
+  function limparResiduos() {
+    visor.querySelectorAll(":scope > :not(#expressao):not(#resultado)").forEach((el) => el.remove());
+    for (const el of [calculadora, visor, elResultado]) {
+      [...el.classList].filter((classe) => classe.startsWith("fx-")).forEach((classe) => el.classList.remove(classe));
+    }
+    document.querySelectorAll("body > .fx-camada").forEach((camada) => camada.remove());
   }
 
   // -----------------------------------------------------------
@@ -122,6 +133,9 @@ window.CalcFX = (() => {
     const animacoes = [];
     const classes = [];
     let revelado = false;
+    // Depois de encerrado (terminou ou foi interrompido), o efeito pode até continuar
+    // rodando o código dele, mas nada do que fizer aparece mais na tela
+    let encerrado = false;
 
     const fundo = criarCamada("fx-fundo");   // atrás da calculadora
     const frente = criarCamada("fx-frente"); // na frente de tudo
@@ -151,6 +165,7 @@ window.CalcFX = (() => {
       criar(tag, classe, pai = frente) {
         const el = document.createElement(tag);
         if (classe) el.className = classe;
+        if (encerrado) return el; // devolve o elemento, mas fora da página
         pai.append(el);
         criados.push(el);
         return el;
@@ -158,6 +173,7 @@ window.CalcFX = (() => {
 
       // Animação com a Web Animations API; devolve uma promessa que termina junto com ela
       animar(el, quadros, opcoes) {
+        if (encerrado) return Promise.resolve();
         const animacao = el.animate(quadros, opcoes);
         animacoes.push(animacao);
         return animacao.finished.then(() => {}, () => {});
@@ -182,18 +198,19 @@ window.CalcFX = (() => {
 
       // Coloca uma classe temporária num elemento (sai sozinha no fim)
       marcar(el, classe) {
+        if (encerrado) return;
         el.classList.add(classe);
         classes.push([el, classe]);
       },
 
       // Quebra um texto em <span>s, um por caractere, dentro do visor
       letras(texto, classe = "fx-letra") {
-        elResultado.textContent = "";
+        if (!encerrado) elResultado.textContent = "";
         return [...texto].map((caractere) => {
           const span = document.createElement("span");
           span.className = classe;
           span.textContent = caractere;
-          elResultado.append(span);
+          if (!encerrado) elResultado.append(span);
           return span;
         });
       },
@@ -227,15 +244,16 @@ window.CalcFX = (() => {
       },
 
       som(nome) {
-        if (config.sons) CalcFXSons.tocar(nome);
+        if (config.sons && !encerrado) CalcFXSons.tocar(nome);
       },
 
       // Mensagem curta embaixo da calculadora (a mesma dos easter eggs)
       balao(mensagem) {
-        mostrarBalao(mensagem);
+        if (!encerrado) mostrarBalao(mensagem);
       },
 
       _limpar() {
+        encerrado = true;
         controle.abort();
         animacoes.forEach((a) => a.cancel());
         criados.forEach((el) => el.remove());
