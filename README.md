@@ -4,7 +4,7 @@
 
 **Uma calculadora científica que transforma cada resultado num pequeno espetáculo.**
 
-Meteoro, tanque de guerra, dinossauro, buraco negro e homenagens a filmes e séries, tudo com animações próprias, que você liga e desliga quando quiser.
+São 32 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, séries, animes e games, todos com animações próprias que você liga e desliga quando quiser.
 
 [**▶ Abrir a Calc FX**](https://ryanbragajr.github.io/calculadora-cientifica-fx/)
 
@@ -37,7 +37,10 @@ Ative em **✨ Animações** e escolha o efeito no seletor (ou deixe no 🎲 **A
 | :--- | :--- |
 | **Clássicos** | 🌊 Onda · 🎰 Números rolando · 🧬 Decodificando (Mr. Robot) |
 | **Ação** | ☄️ Meteoro · 🪖 Tanque de guerra · 🏍️ Motocross · 🦖 Dinossauro (Jurassic Park) |
-| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · ⚗️ Breaking Bad · 🤖 O Exterminador do Futuro · 🌀 Rick and Morty |
+| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · 🤖 O Exterminador do Futuro · ⚔️ Kill Bill · 🦋 Efeito Borboleta · 🪄 Harry Potter · 🕸️ Homem-Aranha · 🥊 Rocky · 🦈 Tubarão |
+| **Séries** | ⚗️ Breaking Bad · 🌀 Rick and Morty · 🐉 Game of Thrones · 💥 The Big Bang Theory · 🕯️ Supernatural |
+| **Animes** | 🔥 Dragon Ball Z · 📓 Death Note · 🍥 Naruto · 🌪️ Avatar: A Lenda de Aang |
+| **Games** | 🟡 Pac-Man · 🧱 Tetris · 🍄 Super Mario · 🥋 Jogo de luta (Street Fighter) · ⛏️ Minecraft · 🚗 GTA |
 | **Surpresas** | 🕳️ Buraco negro (Interestelar) quando você divide por zero, e alguns *easter eggs* escondidos. Tente `6×7` 😉 |
 
 - 🔊 **Sons** opcionais (desligados por padrão), gerados na hora pelo navegador: não há nenhum arquivo de áudio no projeto.
@@ -112,13 +115,17 @@ CalcFX.registrar({
 
 ## 🎬 Próximos efeitos
 
-Ideias já anotadas para os próximos lotes do Pacote Cinema:
+Ideias já anotadas para os próximos lotes:
 
-**Filmes:** Efeito Borboleta · Kill Bill · Death Note · Game of Thrones / Como Treinar o Seu Dragão · Forrest Gump · Alien · Dragon Ball Z · V de Vingança · Harry Potter · Mad Max · Monstros S.A. · Blade Runner · Ford vs Ferrari · Tubarão · Indiana Jones · Ilha do Medo · Logan · Piratas do Caribe · Rocky · Homem-Aranha · O Poderoso Chefão · Scarface · Clube da Luta · Gladiador
+**Filmes:** Forrest Gump · Alien · V de Vingança · Mad Max · Como Treinar o Seu Dragão · Monstros S.A. · Blade Runner · Ford vs Ferrari · Indiana Jones · Ilha do Medo · Logan · Piratas do Caribe · O Senhor dos Anéis · Gladiador · O Poderoso Chefão · Scarface · Clube da Luta
 
-**Séries:** Peaky Blinders · Narcos · Dexter · Avatar: O Último Mestre do Ar · Naruto · Supernatural · The Big Bang Theory · O Mentalista · Suits
+**Séries:** Peaky Blinders · Narcos · Dexter · The Sopranos · Suits · O Mentalista · O Justiceiro · Percy Jackson
 
-> As referências a filmes e séries são **homenagens** feitas com desenhos e animações próprios. Nenhuma imagem, logo, música ou cena original é usada. Os nomes pertencem aos seus respectivos donos.
+**Animes:** Berserk · One Piece · Attack on Titan · Demon Slayer
+
+**Games:** Sonic · The Legend of Zelda · Space Invaders · Among Us · Pokémon
+
+> As referências a filmes, séries, animes e games são **homenagens** feitas com desenhos e animações próprios. Nenhuma imagem, logo, música ou cena original é usada. Os nomes pertencem aos seus respectivos donos.
 
 ## 👤 Autor
 
