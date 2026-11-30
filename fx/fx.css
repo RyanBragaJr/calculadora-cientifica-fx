@@ -468,3 +468,431 @@
   box-shadow: 0 0 25px #7cff3f, 0 0 50px rgba(124, 255, 63, 0.45);
   animation: fx-girar 0.9s linear infinite;
 }
+
+/* =============================================================
+   Lote 2: Animes, Games, mais Cinema e Séries
+   ============================================================= */
+
+/* Emojis usados como "personagens" (sino, luva, dragão) */
+.fx-emoji {
+  position: absolute;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* ===== Dragon Ball Z ===== */
+.calculadora.fx-aura {
+  animation: fx-aura 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes fx-aura {
+  from { box-shadow: var(--sombra), 0 0 18px 4px rgba(255, 209, 102, 0.45); }
+  to { box-shadow: var(--sombra), 0 0 36px 12px rgba(255, 209, 102, 0.75); }
+}
+
+.fx-esfera {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, #9be7ff 45%, #2196f3 75%, transparent 76%);
+  box-shadow: 0 0 20px #7fdbff, 0 0 40px #2196f3;
+}
+
+.fx-feixe {
+  position: absolute;
+  left: 30px;
+  right: -10px;
+  top: 50%;
+  height: 26px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(#9be7ff, #fff 40%, #fff 60%, #9be7ff);
+  box-shadow: 0 0 16px #7fdbff, 0 0 32px #2196f3;
+}
+
+/* ===== Death Note ===== */
+.visor.fx-caderno {
+  background:
+    linear-gradient(90deg, transparent 28px, rgba(239, 71, 111, 0.5) 28px 30px, transparent 30px),
+    repeating-linear-gradient(0deg, rgba(230, 237, 243, 0.12) 0 1px, transparent 1px 22px),
+    #0b0b0d;
+}
+
+.fx-escrita {
+  display: inline-block;
+  font-family: "Caveat", cursive;
+  font-size: 1.25em;
+  color: #f1f1f1;
+}
+
+/* ===== Naruto ===== */
+.fx-clone {
+  position: absolute;
+  color: #ffb347;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(255, 179, 71, 0.6);
+}
+
+/* ===== Avatar ===== */
+@property --raio {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 110px;
+}
+
+.fx-elementos {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.fx-orbe {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  transform: rotate(var(--angulo)) translateX(var(--raio));
+}
+
+.fx-orbe-agua { --angulo: 0deg; background: radial-gradient(circle, #e1f5fe, #4fc3f7); box-shadow: 0 0 14px #4fc3f7; }
+.fx-orbe-terra { --angulo: 90deg; background: radial-gradient(circle, #d7ccc8, #8d6e63); box-shadow: 0 0 14px #8d6e63; border-radius: 6px; }
+.fx-orbe-fogo { --angulo: 180deg; background: radial-gradient(circle, #ffe0b2, #ff7043); box-shadow: 0 0 14px #ff7043; }
+.fx-orbe-ar { --angulo: 270deg; background: radial-gradient(circle, #ffffff, #cfd8dc); box-shadow: 0 0 14px #eceff1; }
+
+/* ===== Pac-Man ===== */
+.fx-pastilha {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #ffd166;
+}
+
+.fx-pac {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+}
+
+.fx-pac-cima,
+.fx-pac-baixo {
+  position: absolute;
+  left: 0;
+  width: 34px;
+  height: 17px;
+  background: #ffd400;
+}
+
+.fx-pac-cima {
+  top: 0;
+  border-radius: 17px 17px 0 0;
+  transform-origin: 50% 100%;
+  animation: fx-pac-cima 0.18s linear infinite alternate;
+}
+
+.fx-pac-baixo {
+  bottom: 0;
+  border-radius: 0 0 17px 17px;
+  transform-origin: 50% 0;
+  animation: fx-pac-baixo 0.18s linear infinite alternate;
+}
+
+@keyframes fx-pac-cima { from { transform: rotate(0deg); } to { transform: rotate(-35deg); } }
+@keyframes fx-pac-baixo { from { transform: rotate(0deg); } to { transform: rotate(35deg); } }
+
+/* ===== Tetris ===== */
+.fx-peca {
+  position: absolute;
+}
+
+.fx-bloco {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.fx-linha-completa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  background: #fff;
+}
+
+/* ===== Super Mario ===== */
+.fx-bloco-surpresa {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #7a4a12;
+  border-radius: 4px;
+  background: #f4a81d;
+  box-shadow: inset -4px -4px 0 #c7790f, inset 4px 4px 0 #ffd36b;
+  color: #fff;
+  font: 1.6rem "Bangers", system-ui, sans-serif;
+  text-shadow: 2px 2px 0 #7a4a12;
+}
+
+.fx-bloco-surpresa.fx-bloco-usado {
+  background: #8d5524;
+  box-shadow: inset -4px -4px 0 #5e3816;
+}
+
+.fx-moeda {
+  position: absolute;
+  width: 24px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #b8860b;
+  background: radial-gradient(circle, #fff3a0, #ffd400 60%);
+}
+
+/* ===== Jogo de luta e GTA: letreiros de jogo ===== */
+.fx-anuncio,
+.fx-missao-titulo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: "Bangers", system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fx-anuncio {
+  font-size: 2.6rem;
+  letter-spacing: 0.06em;
+  color: #ffd166;
+  -webkit-text-stroke: 2px #b23a00;
+  text-shadow: 3px 3px 0 #7a1f00;
+}
+
+.fx-bola-energia {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, #7fdbff 55%, rgba(33, 150, 243, 0.2) 75%);
+  box-shadow: 0 0 20px #7fdbff;
+}
+
+/* ===== Minecraft ===== */
+.fx-muro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.fx-bloco-pixel {
+  position: relative;
+  background:
+    linear-gradient(#6b8f3a 0 22%, transparent 22%),
+    repeating-conic-gradient(#8d6e4f 0 25%, #7a5c40 0 50%) 0 0 / 10px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.fx-bloco-pedra {
+  background: repeating-conic-gradient(#9e9e9e 0 25%, #858585 0 50%) 0 0 / 10px 10px;
+}
+
+/* Rachaduras ficam mais fortes a cada batida */
+.fx-muro[data-rachadura] .fx-bloco-pixel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, transparent 46%, rgba(0, 0, 0, 0.6) 47% 50%, transparent 51%),
+    linear-gradient(-50deg, transparent 46%, rgba(0, 0, 0, 0.6) 47% 50%, transparent 51%);
+  opacity: 0.35;
+}
+
+.fx-muro[data-rachadura="2"] .fx-bloco-pixel::after { opacity: 0.65; }
+.fx-muro[data-rachadura="3"] .fx-bloco-pixel::after { opacity: 1; }
+
+/* ===== GTA ===== */
+.visor.fx-missao {
+  background: linear-gradient(180deg, #0d1b2a, #000);
+}
+
+.visor.fx-missao .visor-expressao {
+  visibility: hidden;
+}
+
+.fx-missao-titulo {
+  top: 18px;
+  font-size: 2rem;
+  color: #ffc93c;
+  -webkit-text-stroke: 1.5px #000;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.fx-missao-premio {
+  position: absolute;
+  left: 50%;
+  top: 58px;
+  font: 1.2rem "Bangers", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: #fff;
+  -webkit-text-stroke: 1px #000;
+}
+
+/* ===== Kill Bill ===== */
+.fx-katana-metade {
+  position: absolute;
+  inset: 0;
+  background: #ffd400;
+}
+
+.fx-katana-a { clip-path: polygon(0 0, 100% 0, 100% 22%, 0 78%); }
+.fx-katana-b { clip-path: polygon(0 78%, 100% 22%, 100% 100%, 0 100%); background: #f2c500; }
+
+.fx-corte-katana {
+  background: #fff;
+  box-shadow: 0 0 10px #fff, 0 0 20px #ff3b3b;
+}
+
+/* ===== Efeito Borboleta ===== */
+.fx-borboleta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 22px;
+}
+
+.fx-asa {
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 22px;
+  border-radius: 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 40%, #a8dadc, #2a9d8f 70%);
+  animation: fx-asa 0.15s ease-in-out infinite alternate;
+}
+
+.fx-asa-esquerda { left: 0; transform-origin: right center; }
+.fx-asa-direita { right: 0; transform-origin: left center; }
+
+@keyframes fx-asa {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.2); }
+}
+
+/* ===== Harry Potter ===== */
+.fx-varinha {
+  position: absolute;
+  width: 90px;
+  height: 5px;
+  margin-left: 10px;
+  transform-origin: left center;
+  rotate: -55deg;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff3c4 0 8%, #6d4c41 8%);
+}
+
+.fx-escrita-magica {
+  display: inline-block;
+  color: #ffd166;
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.8);
+}
+
+/* ===== Homem-Aranha ===== */
+.fx-fio-teia {
+  position: absolute;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: #e6edf3;
+  box-shadow: 0 0 4px #fff;
+}
+
+.fx-teia {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 130px;
+  height: 130px;
+}
+
+/* ===== Rocky ===== */
+.fx-luva {
+  font-size: 3rem;
+}
+
+/* ===== Tubarão ===== */
+.visor.fx-mar {
+  background:
+    repeating-linear-gradient(170deg, rgba(168, 218, 220, 0.08) 0 6px, transparent 6px 18px),
+    linear-gradient(#0b3954, #062538);
+}
+
+.fx-barbatana {
+  position: absolute;
+  top: 22%;
+  box-sizing: content-box; /* o triângulo é feito com bordas, que o border-box espremeria */
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 48px solid #a9b8c6;
+  filter: drop-shadow(0 6px 0 rgba(168, 218, 220, 0.5));
+}
+
+/* ===== Game of Thrones ===== */
+.fx-dragao {
+  font-size: 3.6rem;
+}
+
+.visor.fx-brasa {
+  box-shadow: inset 0 0 30px rgba(255, 107, 53, 0.6);
+}
+
+/* ===== The Big Bang Theory ===== */
+.fx-singularidade {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 20px #fff, 0 0 40px #a78bfa;
+}
+
+/* ===== Supernatural ===== */
+.fx-runas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border: 2px solid rgba(255, 159, 28, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(255, 159, 28, 0.5), inset 0 0 18px rgba(255, 159, 28, 0.35);
+}
+
+.fx-runas span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 50%;
+  margin-left: -0.3em;
+  transform-origin: 50% 100%;
+  font-size: 0.8rem;
+  color: #ffb347;
+}

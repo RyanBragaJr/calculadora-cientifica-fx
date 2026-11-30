@@ -2,7 +2,7 @@
 CalcFX.registrar({
   id: "breaking-bad",
   nome: "⚗️ Breaking Bad",
-  grupo: "Cinema",
+  grupo: "Séries",
 
   async rodar(fx) {
     const centro = fx.centro(fx.visor);

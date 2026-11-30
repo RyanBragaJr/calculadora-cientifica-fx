@@ -2,7 +2,7 @@
 CalcFX.registrar({
   id: "rick-and-morty",
   nome: "🌀 Rick and Morty",
-  grupo: "Cinema",
+  grupo: "Séries",
 
   async rodar(fx) {
     const portal = fx.criar("div", "fx-portal", fx.visor);

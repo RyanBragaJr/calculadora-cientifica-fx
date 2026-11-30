@@ -89,6 +89,23 @@ const CalcFXSons = (() => {
       tom({ tipo: "triangle", de: 660, duracao: 0.12, volume: 0.08 });
       tom({ tipo: "triangle", de: 990, duracao: 0.2, volume: 0.08, atraso: 0.1 });
     },
+    moeda: () => {
+      tom({ tipo: "square", de: 1050, duracao: 0.07, volume: 0.05 });
+      tom({ tipo: "square", de: 1400, duracao: 0.25, volume: 0.05, atraso: 0.07 });
+    },
+    sino: () => {
+      tom({ tipo: "sine", de: 1250, duracao: 0.6, volume: 0.12 });
+      tom({ tipo: "sine", de: 1250, duracao: 0.6, volume: 0.12, atraso: 0.25 });
+    },
+    energia: () => tom({ tipo: "sawtooth", de: 120, para: 900, duracao: 0.8, volume: 0.06 }),
+    magia: () => [660, 880, 1100, 1320].forEach((de, i) => tom({ tipo: "sine", de, duracao: 0.25, volume: 0.07, atraso: i * 0.07 })),
+    fogo: () => ruido({ duracao: 0.9, volume: 0.18, filtro: 900 }),
+    waka: () => [0, 0.15, 0.3, 0.45].forEach((atraso, i) => tom({ tipo: "square", de: i % 2 ? 300 : 450, para: i % 2 ? 450 : 300, duracao: 0.12, volume: 0.04, atraso })),
+    soco: () => {
+      ruido({ duracao: 0.12, volume: 0.3, filtro: 600 });
+      tom({ tipo: "sine", de: 160, para: 60, duracao: 0.15, volume: 0.25 });
+    },
+    suspense: () => [0, 0.35, 0.6, 0.8].forEach((atraso) => tom({ tipo: "sawtooth", de: 82, duracao: 0.18, volume: 0.08, atraso })),
   };
 
   return {
