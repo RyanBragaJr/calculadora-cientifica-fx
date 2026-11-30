@@ -1,0 +1,206 @@
+/* ===== Cores: as mesmas do meu perfil (azul-marinho e verde-água) ===== */
+:root {
+  --fundo: #0d1b2a;
+  --marinho: #1d3557;
+  --marinho-claro: #24416a;
+  --verde-agua: #2a9d8f;
+  --verde-claro: #52d6b4;
+  --texto: #e6edf3;
+  --texto-suave: #a8b8c8;
+  --vermelho-suave: #e07a7a;
+
+  --raio: 14px;
+  --sombra: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 16px;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--texto);
+  background: radial-gradient(circle at top, #16304d 0%, var(--fundo) 60%);
+}
+
+/* ===== Corpo da calculadora ===== */
+.calculadora {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--marinho);
+  box-shadow: var(--sombra);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.topo h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.topo h1 span {
+  color: var(--verde-claro);
+}
+
+.modo {
+  padding: 6px 12px;
+  border: 1px solid var(--verde-agua);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--verde-claro);
+  font: 600 0.75rem "JetBrains Mono", monospace;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.modo:hover {
+  background: rgba(42, 157, 143, 0.15);
+}
+
+/* ===== Visor ===== */
+.visor {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 110px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  font-family: "JetBrains Mono", monospace;
+  text-align: right;
+  overflow: hidden;
+}
+
+.visor-expressao {
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: var(--texto-suave);
+  word-break: break-all;
+}
+
+.visor-resultado {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--texto);
+  word-break: break-all;
+}
+
+/* ===== Teclado: grade de 5 colunas ===== */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.tecla {
+  height: 54px;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--marinho-claro);
+  color: var(--texto);
+  font: 500 1.15rem "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s;
+}
+
+.tecla:hover {
+  background: #2c4d7a;
+}
+
+.tecla:active {
+  transform: scale(0.96);
+}
+
+.tecla:focus-visible,
+.modo:focus-visible {
+  outline: 2px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
+/* Funções científicas: texto menor e verde-claro */
+.tecla.funcao {
+  font-size: 0.95rem;
+  color: var(--verde-claro);
+  background: rgba(36, 65, 106, 0.6);
+}
+
+/* Operadores (+ − × ÷) em verde-água */
+.tecla.operador {
+  background: var(--verde-agua);
+  font-size: 1.35rem;
+}
+
+.tecla.operador:hover {
+  background: #31b3a3;
+}
+
+/* AC e DEL num tom avermelhado suave */
+.tecla.limpar {
+  color: var(--vermelho-suave);
+  font-weight: 600;
+}
+
+/* Botão de igual em destaque */
+.tecla.igual {
+  background: var(--verde-claro);
+  color: var(--fundo);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.tecla.igual:hover {
+  background: #6ee0c2;
+}
+
+.largura-2 {
+  grid-column: span 2;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.rodape a {
+  color: var(--verde-claro);
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  text-decoration: underline;
+}
+
+/* Telas pequenas: teclas um pouco mais baixas */
+@media (max-width: 380px) {
+  .calculadora {
+    padding: 14px;
+  }
+
+  .tecla {
+    height: 48px;
+  }
+
+  .visor-resultado {
+    font-size: 2rem;
+  }
+}

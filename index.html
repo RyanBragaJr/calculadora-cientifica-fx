@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Científica · Ryan Amorim</title>
+  <meta name="description" content="Calculadora científica feita com HTML, CSS e JavaScript puro.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculadora" aria-label="Calculadora científica">
+
+    <header class="topo">
+      <h1>Calculadora <span>Científica</span></h1>
+      <!-- Alterna entre graus (DEG) e radianos (RAD) nas funções sin, cos e tan -->
+      <button class="modo" type="button" data-acao="alternar-angulo" aria-label="Alternar entre graus e radianos">DEG</button>
+    </header>
+
+    <!-- Visor: a linha de cima mostra a expressão, a de baixo o resultado -->
+    <section class="visor" aria-live="polite">
+      <div class="visor-expressao" id="expressao"></div>
+      <div class="visor-resultado" id="resultado">0</div>
+    </section>
+
+    <!--
+      Cada botão diz o que faz por um atributo data-*:
+        data-inserir -> texto que entra na expressão
+        data-acao    -> uma ação especial (limpar, apagar, calcular...)
+    -->
+    <section class="teclado">
+      <button type="button" class="tecla funcao" data-inserir="sin(" aria-label="seno">sin</button>
+      <button type="button" class="tecla funcao" data-inserir="cos(" aria-label="cosseno">cos</button>
+      <button type="button" class="tecla funcao" data-inserir="tan(" aria-label="tangente">tan</button>
+      <button type="button" class="tecla funcao" data-inserir="ln(" aria-label="logaritmo natural">ln</button>
+      <button type="button" class="tecla funcao" data-inserir="log(" aria-label="logaritmo na base 10">log</button>
+
+      <button type="button" class="tecla funcao" data-inserir="√(" aria-label="raiz quadrada">√</button>
+      <button type="button" class="tecla funcao" data-inserir="^2" aria-label="ao quadrado">x²</button>
+      <button type="button" class="tecla funcao" data-inserir="^" aria-label="elevado a">xʸ</button>
+      <button type="button" class="tecla funcao" data-inserir="π" aria-label="pi">π</button>
+      <button type="button" class="tecla funcao" data-inserir="e" aria-label="número de Euler">e</button>
+
+      <button type="button" class="tecla limpar" data-acao="limpar" aria-label="limpar tudo">AC</button>
+      <button type="button" class="tecla limpar" data-acao="apagar" aria-label="apagar último">DEL</button>
+      <button type="button" class="tecla funcao" data-inserir="(" aria-label="abre parêntese">(</button>
+      <button type="button" class="tecla funcao" data-inserir=")" aria-label="fecha parêntese">)</button>
+      <button type="button" class="tecla operador" data-inserir="÷" aria-label="dividir">÷</button>
+
+      <button type="button" class="tecla" data-inserir="7">7</button>
+      <button type="button" class="tecla" data-inserir="8">8</button>
+      <button type="button" class="tecla" data-inserir="9">9</button>
+      <button type="button" class="tecla funcao" data-inserir="!" aria-label="fatorial">n!</button>
+      <button type="button" class="tecla operador" data-inserir="×" aria-label="multiplicar">×</button>
+
+      <button type="button" class="tecla" data-inserir="4">4</button>
+      <button type="button" class="tecla" data-inserir="5">5</button>
+      <button type="button" class="tecla" data-inserir="6">6</button>
+      <button type="button" class="tecla funcao" data-inserir="%" aria-label="porcentagem">%</button>
+      <button type="button" class="tecla operador" data-inserir="−" aria-label="subtrair">−</button>
+
+      <button type="button" class="tecla" data-inserir="1">1</button>
+      <button type="button" class="tecla" data-inserir="2">2</button>
+      <button type="button" class="tecla" data-inserir="3">3</button>
+      <button type="button" class="tecla funcao" data-inserir="Ans" aria-label="último resultado">Ans</button>
+      <button type="button" class="tecla operador" data-inserir="+" aria-label="somar">+</button>
+
+      <button type="button" class="tecla largura-2" data-inserir="0">0</button>
+      <button type="button" class="tecla" data-inserir="." aria-label="vírgula decimal">.</button>
+      <button type="button" class="tecla igual largura-2" data-acao="calcular" aria-label="calcular">=</button>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    Feito por <a href="https://github.com/RyanBragajr" target="_blank" rel="noopener">Ryan Amorim</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
