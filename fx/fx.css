@@ -303,3 +303,168 @@
 @keyframes fx-girar {
   to { rotate: 360deg; }
 }
+
+/* =============================================================
+   Pacote Cinema (homenagens com desenhos próprios)
+   ============================================================= */
+
+/* ===== Matrix ===== */
+.visor.fx-matrix {
+  background: #020a06;
+}
+
+.fx-matrix-chuva {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.fx-matrix-letra {
+  position: relative; /* fica por cima da chuva */
+  color: #2bff88;
+  text-shadow: 0 0 10px rgba(43, 255, 136, 0.8);
+}
+
+/* ===== De Volta para o Futuro ===== */
+.fx-velocimetro {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font: 600 0.85rem "JetBrains Mono", monospace;
+  color: #ff9f1c;
+  text-shadow: 0 0 8px rgba(255, 159, 28, 0.7);
+}
+
+.fx-rastro-fogo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(to right, transparent, #ff6b35 30%, #ffd166 80%, #fff);
+  box-shadow: 0 0 10px #ff9f1c, 0 -3px 12px rgba(255, 107, 53, 0.7);
+}
+
+.fx-clarao-eletrico {
+  background: radial-gradient(circle at center, #fff 0%, rgba(127, 219, 255, 0.85) 35%, rgba(127, 219, 255, 0) 75%);
+}
+
+/* ===== Star Wars ===== */
+.fx-sabre {
+  position: absolute;
+  width: var(--comprimento);
+  height: 8px;
+  transform-origin: 0 50%;
+}
+
+.fx-sabre-lamina {
+  position: absolute;
+  left: 22px;
+  right: 0;
+  top: 1px;
+  height: 6px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: #f4fffb;
+  box-shadow: 0 0 6px #52d6b4, 0 0 14px #52d6b4, 0 0 28px #2a9d8f;
+}
+
+.fx-sabre-cabo {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 26px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(#c9d1d9, #6e7681);
+}
+
+.fx-corte {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 50%;
+  height: 3px;
+  transform-origin: left center;
+  background: #f4fffb;
+  box-shadow: 0 0 12px #52d6b4;
+}
+
+/* ===== Breaking Bad: "elementos" da tabela periódica ===== */
+.fx-elemento {
+  position: relative;
+  margin: 0 2px;
+  padding: 6px 6px 0;
+  min-width: 1.15em;
+  border: 2px solid #8fd694;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #1f6b3a, #0d3b20);
+  color: #fff;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.fx-elemento::before {
+  content: attr(data-numero);
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  font-size: 0.32em;
+  font-weight: 400;
+}
+
+/* ===== O Exterminador do Futuro: visão de robô ===== */
+.visor.fx-hud {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 59, 59, 0.08) 0 2px, transparent 2px 4px),
+    #1a0505;
+  box-shadow: inset 0 0 30px rgba(255, 59, 59, 0.35);
+}
+
+.visor.fx-hud .visor-expressao {
+  color: #ff8080;
+}
+
+.fx-hud-texto {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font: 600 0.75rem "JetBrains Mono", monospace;
+  color: #ff3b3b;
+  letter-spacing: 0.06em;
+}
+
+.fx-hud-linha {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 59, 59, 0.7);
+  box-shadow: 0 0 10px #ff3b3b;
+}
+
+.fx-hud-mira {
+  position: absolute;
+  border: 2px solid #ff3b3b;
+  border-radius: 6px;
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.6);
+}
+
+/* ===== Rick and Morty: portal ===== */
+.fx-portal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #eaffd0 0 12%, transparent 45%),
+    conic-gradient(from 0deg, #7cff3f, #1e9e2f, #b6ff6b, #2fd65a, #7cff3f);
+  box-shadow: 0 0 25px #7cff3f, 0 0 50px rgba(124, 255, 63, 0.45);
+  animation: fx-girar 0.9s linear infinite;
+}
