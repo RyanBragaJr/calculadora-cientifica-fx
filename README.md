@@ -4,7 +4,7 @@
 
 **Uma calculadora científica que transforma cada resultado num pequeno espetáculo.**
 
-São 32 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, séries, animes e games, todos com animações próprias que você liga e desliga quando quiser.
+São 52 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, séries, animes e games, todos com animações próprias que você liga e desliga quando quiser.
 
 [**▶ Abrir a Calc FX**](https://ryanbragajr.github.io/calculadora-cientifica-fx/)
 
@@ -37,10 +37,10 @@ Ative em **✨ Animações** e escolha o efeito no seletor (ou deixe no 🎲 **A
 | :--- | :--- |
 | **Clássicos** | 🌊 Onda · 🎰 Números rolando · 🧬 Decodificando (Mr. Robot) |
 | **Ação** | ☄️ Meteoro · 🪖 Tanque de guerra · 🏍️ Motocross · 🦖 Dinossauro (Jurassic Park) |
-| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · 🤖 O Exterminador do Futuro · ⚔️ Kill Bill · 🦋 Efeito Borboleta · 🪄 Harry Potter · 🕸️ Homem-Aranha · 🥊 Rocky · 🦈 Tubarão |
-| **Séries** | ⚗️ Breaking Bad · 🌀 Rick and Morty · 🐉 Game of Thrones · 💥 The Big Bang Theory · 🕯️ Supernatural |
-| **Animes** | 🔥 Dragon Ball Z · 📓 Death Note · 🍥 Naruto · 🌪️ Avatar: A Lenda de Aang |
-| **Games** | 🟡 Pac-Man · 🧱 Tetris · 🍄 Super Mario · 🥋 Jogo de luta (Street Fighter) · ⛏️ Minecraft · 🚗 GTA |
+| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · 🤖 O Exterminador do Futuro · ⚔️ Kill Bill · 🦋 Efeito Borboleta · 🪄 Harry Potter · 🕸️ Homem-Aranha · 🥊 Rocky · 🦈 Tubarão · 🪶 Forrest Gump · 👽 Alien · 🎭 V de Vingança · 🔥 Mad Max · 🚪 Monstros S.A. · 🌃 Blade Runner · 🪨 Indiana Jones · 🧭 Piratas do Caribe · 💍 O Senhor dos Anéis |
+| **Séries** | ⚗️ Breaking Bad · 🌀 Rick and Morty · 🐉 Game of Thrones · 💥 The Big Bang Theory · 🕯️ Supernatural · 📰 Narcos · 🖋️ Suits · ⚡ Percy Jackson |
+| **Animes** | 🔥 Dragon Ball Z · 📓 Death Note · 🍥 Naruto · 🌪️ Avatar: A Lenda de Aang · 🏴‍☠️ One Piece · 🌊 Demon Slayer · 🧱 Attack on Titan |
+| **Games** | 🟡 Pac-Man · 🧱 Tetris · 🍄 Super Mario · 🥋 Jogo de luta (Street Fighter) · ⛏️ Minecraft · 🚗 GTA · 💨 Sonic · 🗝️ The Legend of Zelda · 👾 Space Invaders · 🚀 Among Us · 🔴 Pokémon |
 | **Surpresas** | 🕳️ Buraco negro (Interestelar) quando você divide por zero, e alguns *easter eggs* escondidos. Tente `6×7` 😉 |
 
 - 🔊 **Sons** opcionais (desligados por padrão), gerados na hora pelo navegador: não há nenhum arquivo de áudio no projeto.
@@ -117,13 +117,13 @@ CalcFX.registrar({
 
 Ideias já anotadas para os próximos lotes:
 
-**Filmes:** Forrest Gump · Alien · V de Vingança · Mad Max · Como Treinar o Seu Dragão · Monstros S.A. · Blade Runner · Ford vs Ferrari · Indiana Jones · Ilha do Medo · Logan · Piratas do Caribe · O Senhor dos Anéis · Gladiador · O Poderoso Chefão · Scarface · Clube da Luta
+**Filmes:** Como Treinar o Seu Dragão · Ford vs Ferrari · Ilha do Medo · Logan · Gladiador · O Poderoso Chefão · Scarface · Clube da Luta · O Iluminado · Seven · O Lobo de Wall Street
 
-**Séries:** Peaky Blinders · Narcos · Dexter · The Sopranos · Suits · O Mentalista · O Justiceiro · Percy Jackson
+**Séries:** Peaky Blinders · Dexter · The Sopranos · O Mentalista · O Justiceiro · Hannibal
 
-**Animes:** Berserk · One Piece · Attack on Titan · Demon Slayer
+**Animes:** Berserk · Jujutsu Kaisen · Hunter x Hunter · Cavaleiros do Zodíaco
 
-**Games:** Sonic · The Legend of Zelda · Space Invaders · Among Us · Pokémon
+**Games:** Fortnite · Counter-Strike · Angry Birds · Flappy Bird · The Last of Us
 
 > As referências a filmes, séries, animes e games são **homenagens** feitas com desenhos e animações próprios. Nenhuma imagem, logo, música ou cena original é usada. Os nomes pertencem aos seus respectivos donos.
 
