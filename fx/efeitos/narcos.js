@@ -6,6 +6,7 @@ CalcFX.registrar({
 
   async rodar(fx) {
     fx.marcar(fx.visor, "fx-papel");
+    fx.marcar(fx.visor, "fx-sem-expressao");
     const cabecalho = fx.criar("div", "fx-datilografado", fx.visor);
     const linhaResultado = fx.criar("span", "fx-datilografado-resultado", fx.elResultado);
 
