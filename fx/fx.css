@@ -1,0 +1,201 @@
+/* =============================================================
+   Calc FX · estilos dos efeitos e da barra de controles
+   ============================================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Barra: Animações On/Off · seletor · Sons On/Off ===== */
+.barra-fx {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chave {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--marinho-claro);
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--texto-suave);
+  font: 500 0.75rem "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.chave b {
+  min-width: 2.2em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--marinho-claro);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.chave[aria-checked="true"] {
+  border-color: var(--verde-agua);
+  color: var(--texto);
+}
+
+.chave[aria-checked="true"] b {
+  background: var(--verde-agua);
+  color: var(--fundo);
+}
+
+.chave:focus-visible,
+.seletor select:focus-visible {
+  outline: 2px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
+.seletor {
+  flex: 1;
+  min-width: 0;
+}
+
+.seletor select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--marinho-claro);
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 500 0.75rem "Inter", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.seletor select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.seletor optgroup,
+.seletor option {
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* O botão de sons mostra só o ícone, para sobrar espaço para o seletor */
+.chave[data-fx="sons"] span {
+  display: none;
+}
+
+/* Em telas pequenas, os textos das chaves somem e ficam só os ícones */
+@media (max-width: 380px) {
+  .chave span {
+    display: none;
+  }
+}
+
+/* ===== Camadas onde os efeitos desenham ===== */
+.calculadora {
+  z-index: 1;
+}
+
+.fx-camada {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-fundo {
+  z-index: 0;
+}
+
+.fx-frente {
+  z-index: 10;
+}
+
+.visor {
+  position: relative;
+}
+
+/* Cada caractere do resultado, quando um efeito precisa animar letra por letra */
+.fx-letra {
+  display: inline-block;
+}
+
+.fx-faisca {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ===== Onda ===== */
+.fx-onda {
+  position: absolute;
+  width: 220vmax;
+  height: 220vmax;
+  border-radius: 50%;
+  border: 4px solid var(--verde-claro);
+  box-shadow: 0 0 40px rgba(82, 214, 180, 0.45), inset 0 0 40px rgba(82, 214, 180, 0.25);
+}
+
+/* ===== Números rolando ===== */
+.fx-rolo {
+  min-width: 0.6em;
+  color: var(--verde-claro);
+}
+
+.fx-rolo.fx-parou {
+  color: var(--texto);
+  animation: fx-encaixar 0.2s ease-out;
+}
+
+@keyframes fx-encaixar {
+  from { transform: translateY(-30%); }
+  to { transform: translateY(0); }
+}
+
+/* ===== Decodificando (terminal hacker) ===== */
+.visor.fx-hacker {
+  background:
+    repeating-linear-gradient(0deg, rgba(82, 214, 180, 0.06) 0 2px, transparent 2px 4px),
+    #050b10;
+  box-shadow: inset 0 0 24px rgba(82, 214, 180, 0.25);
+}
+
+.visor.fx-hacker .visor-resultado,
+.visor.fx-hacker .visor-expressao {
+  color: #4dffb0;
+  text-shadow: 0 0 8px rgba(77, 255, 176, 0.6);
+}
+
+/* ===== Erro ===== */
+.visor.fx-alerta {
+  box-shadow: inset 0 0 0 2px var(--vermelho-suave), 0 0 24px rgba(224, 122, 122, 0.35);
+}
+
+/* ===== Balão dos easter eggs ===== */
+/* Fica logo abaixo da calculadora, sem cobrir o visor nem as teclas */
+.fx-balao {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: calc(100% + 12px);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--verde-agua);
+  color: var(--fundo);
+  font: 500 0.78rem/1.35 "Inter", system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: fx-balao 0.25s ease-out;
+}
+
+@keyframes fx-balao {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fx/fx.css">
 </head>
 <body>
   <main class="calculadora" aria-label="Calc FX, calculadora científica">
@@ -27,6 +28,20 @@
         <button class="modo" type="button" data-acao="alternar-angulo" aria-label="Alternar entre graus e radianos">DEG</button>
       </div>
     </header>
+
+    <!-- Efeitos especiais: cada pessoa escolhe se quer animações e sons -->
+    <section class="barra-fx" aria-label="Efeitos especiais">
+      <button type="button" class="chave" role="switch" aria-checked="true" data-fx="animacoes" title="Animações">
+        ✨ <span>Animações</span> <b>On</b>
+      </button>
+      <label class="seletor">
+        <span class="sr-only">Efeito do resultado</span>
+        <select id="fx-efeito"></select>
+      </label>
+      <button type="button" class="chave" role="switch" aria-checked="false" data-fx="sons" title="Sons" aria-label="Sons">
+        🔊 <span>Sons</span> <b>Off</b>
+      </button>
+    </section>
 
     <!-- Histórico: fica por cima do teclado quando aberto -->
     <section class="historico" id="historico" aria-label="Histórico de contas" hidden>
@@ -99,5 +114,13 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- Efeitos: o motor primeiro, depois cada efeito se registra nele -->
+  <script src="fx/sons.js"></script>
+  <script src="fx/motor.js"></script>
+  <script src="fx/efeitos/erro.js"></script>
+  <script src="fx/efeitos/onda.js"></script>
+  <script src="fx/efeitos/rolando.js"></script>
+  <script src="fx/efeitos/decodificando.js"></script>
 </body>
 </html>

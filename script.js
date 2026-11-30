@@ -287,19 +287,28 @@ function calcular() {
   if (!estado.expressao || estado.acabouDeCalcular) return;
   elResultado.classList.remove("previa");
 
+  let dados;
   try {
     const resultado = calcularExpressao(estado.expressao);
     const texto = formatar(resultado);
     estado.ans = resultado;
-    atualizarVisor(texto);
-    elResultado.classList.remove("erro");
     adicionarAoHistorico(estado.expressao, texto, resultado);
+    dados = { texto, valor: resultado, erro: false };
   } catch (erro) {
     if (!(erro instanceof ErroDeCalculo)) throw erro;
-    atualizarVisor(erro.message);
-    elResultado.classList.add("erro");
+    dados = { texto: erro.message, erro: true };
   }
+  dados.expressao = estado.expressao;
   estado.acabouDeCalcular = true;
+
+  // O resultado sempre aparece por esta função: na hora ou no momento certo do efeito
+  const revelar = () => {
+    atualizarVisor(dados.texto);
+    elResultado.classList.toggle("erro", dados.erro);
+  };
+
+  if (window.CalcFX) CalcFX.tocar(dados, revelar);
+  else revelar();
 }
 
 function alternarAngulo() {
@@ -416,6 +425,9 @@ const acoes = {
 document.querySelector(".calculadora").addEventListener("click", (evento) => {
   const botao = evento.target.closest("button");
   if (!botao) return;
+
+  // Qualquer tecla apertada no meio de um efeito pula direto para o resultado
+  window.CalcFX?.pular();
 
   if (botao.dataset.indice !== undefined) return usarDoHistorico(Number(botao.dataset.indice));
   if (botao.dataset.inserir !== undefined) return inserir(botao.dataset.inserir);
