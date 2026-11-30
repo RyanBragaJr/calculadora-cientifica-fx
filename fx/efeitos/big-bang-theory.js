@@ -35,7 +35,8 @@ CalcFX.registrar({
     fx.tremer(fx.calculadora, 7, 350);
 
     fx.revelar();
-    fx.animar(fx.elResultado, [{ transform: "scale(0)" }, { transform: "scale(1.15)", offset: 0.7 }, { transform: "scale(1)" }], { duration: 450, easing: "ease-out" });
+    // fill "forwards" para valer por cima da animação que encolheu a conta
+    fx.animar(fx.elResultado, [{ transform: "scale(0)", opacity: 1 }, { transform: "scale(1.15)", offset: 0.7 }, { transform: "scale(1)", opacity: 1 }], { duration: 450, easing: "ease-out", fill: "forwards" });
     await fx.esperar(700);
   },
 });

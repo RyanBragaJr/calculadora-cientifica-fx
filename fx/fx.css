@@ -896,3 +896,530 @@
   font-size: 0.8rem;
   color: #ffb347;
 }
+
+/* =============================================================
+   Lote 3
+   ============================================================= */
+
+/* ===== Forrest Gump ===== */
+.fx-pena {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 56px;
+  margin: -28px 0 0 -7px;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: linear-gradient(90deg, #dfe6ec, #ffffff 45%, #9aa5b1 50%, #ffffff 55%, #dfe6ec);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* ===== Alien: detector de movimento ===== */
+.visor.fx-detector {
+  background: #03140a;
+}
+
+.fx-radar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 200px;
+  height: 100px;
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 100px 100px 0 0;
+  background: repeating-radial-gradient(circle at 50% 100%, transparent 0 24px, rgba(43, 255, 136, 0.35) 24px 25px);
+}
+
+.fx-radar-varredura {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100px;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(43, 255, 136, 0.9), transparent);
+  animation: fx-varrer 0.9s linear infinite alternate;
+}
+
+@keyframes fx-varrer {
+  from { rotate: -180deg; }
+  to { rotate: 0deg; }
+}
+
+.fx-radar-ponto {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #7dff9a;
+  box-shadow: 0 0 10px #2bff88;
+}
+
+/* ===== V de Vingança: dominós ===== */
+.fx-domino {
+  position: absolute;
+  bottom: 10px;
+  width: 10px;
+  height: 38px;
+  transform-origin: right bottom;
+  border-radius: 2px;
+  background: #c1121f;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.fx-domino-preto {
+  background: #1b1b1b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Mad Max ===== */
+.visor.fx-deserto {
+  background: linear-gradient(#c56a2c, #7a3410);
+}
+
+.fx-areia {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 220, 170, 0.75);
+}
+
+/* ===== Monstros S.A. ===== */
+.fx-porta {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  width: 46px;
+  height: 78px;
+  border: 4px solid #6b4c9a;
+  border-radius: 4px;
+  background: #ffd166;
+}
+
+.fx-porta-folha {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(135deg, #f78fb3, #c44569);
+}
+
+.fx-porta-macaneta {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd166;
+}
+
+.fx-medidor {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  bottom: 14px;
+  width: 20px;
+  border: 2px solid #c9d1d9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fx-medidor-nivel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: linear-gradient(#fff3a0, #ffd400);
+  box-shadow: 0 0 10px #ffd400;
+}
+
+/* ===== Blade Runner ===== */
+.visor.fx-neon-cidade {
+  background: linear-gradient(#1a0b2e, #0b1d2e);
+}
+
+.fx-chuva {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 18px;
+  background: rgba(180, 220, 255, 0.55);
+}
+
+.visor-resultado.fx-letreiro {
+  color: #ff7ad9;
+  text-shadow: 0 0 6px #ff3cac, 0 0 18px #ff3cac, 0 0 2px #fff;
+}
+
+/* ===== Indiana Jones ===== */
+.fx-pedra {
+  position: absolute;
+  bottom: 4px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18) 0 12%, transparent 13%),
+    radial-gradient(circle at 65% 60%, rgba(0, 0, 0, 0.25) 0 10%, transparent 11%),
+    radial-gradient(circle at 40% 75%, rgba(0, 0, 0, 0.2) 0 8%, transparent 9%),
+    radial-gradient(circle at 35% 35%, #a1887f, #5d4037);
+  box-shadow: inset -8px -8px 14px rgba(0, 0, 0, 0.45), 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Piratas do Caribe ===== */
+.visor.fx-mapa {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(120, 80, 30, 0.35), transparent 40%),
+    linear-gradient(#e9d8a6, #c9a66b);
+}
+
+.visor.fx-mapa .visor-expressao {
+  color: #6b4423;
+}
+
+.fx-bussola {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 66px;
+  height: 66px;
+  border: 4px solid #b8860b;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e1, #e9d8a6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.fx-agulha {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 50px;
+  margin: -25px 0 0 -3px;
+  background: linear-gradient(#c1121f 50%, #1b1b1b 50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* ===== O Senhor dos Anéis ===== */
+.fx-anel-ouro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border: 7px solid #e0b84a;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.8), inset 0 0 6px rgba(122, 74, 18, 0.6);
+}
+
+/* ===== Narcos e Suits: papel ===== */
+.visor.fx-papel {
+  background: #f4ecd8;
+}
+
+.visor.fx-papel .visor-expressao {
+  color: #8a7a5a;
+}
+
+.fx-datilografado {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font: 600 0.75rem "JetBrains Mono", monospace;
+  color: #3a3226;
+}
+
+.fx-datilografado-resultado {
+  color: #1b1b1b;
+}
+
+.fx-carimbo {
+  position: absolute;
+  left: 22px;
+  bottom: 14px;
+  padding: 2px 8px;
+  border: 3px solid #c1121f;
+  border-radius: 4px;
+  color: #c1121f;
+  font: 1.2rem "Bangers", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.fx-contrato {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border-bottom: 1px solid #8a7a5a;
+  font: 0.75rem "Inter", system-ui, sans-serif;
+  color: #5a4f3a;
+}
+
+.fx-contrato svg {
+  width: 160px;
+  height: 40px;
+}
+
+.fx-contrato path {
+  fill: none;
+  stroke: #1d3557;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ===== Percy Jackson ===== */
+.fx-raio {
+  position: absolute;
+  top: 0;
+  width: 120px;
+}
+
+.fx-raio svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fx-raio polyline {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px #7fdbff) drop-shadow(0 0 12px #2196f3);
+}
+
+/* ===== One Piece ===== */
+.visor-resultado.fx-origem-direita {
+  transform-origin: right center;
+}
+
+/* ===== Demon Slayer ===== */
+.fx-golpe-agua {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-golpe-agua svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fx-golpe-agua path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.fx-golpe-fundo {
+  stroke: #1e88e5;
+  stroke-width: 16;
+  opacity: 0.7;
+}
+
+.fx-golpe-brilho {
+  stroke: #e3f6ff;
+  stroke-width: 5;
+  stroke-dasharray: 18 10;
+}
+
+/* ===== Attack on Titan ===== */
+.fx-muralha {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 30px, rgba(0, 0, 0, 0.3) 30px 32px),
+    repeating-linear-gradient(0deg, #8d8170 0 13px, #6f6455 13px 15px);
+  box-shadow: 0 -2px 0 #5b5245;
+}
+
+.fx-gigante {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: 90px;
+  height: 80px;
+  border-radius: 40% 40% 20% 20%;
+  background: linear-gradient(#b5452f, #7a2a1c);
+  transform: translate(-50%, 100%);
+}
+
+.fx-gigante-olho {
+  position: absolute;
+  top: 34%;
+  width: 16px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff6c2;
+  box-shadow: 0 0 8px #ffd166;
+}
+
+.fx-olho-esquerdo { left: 20%; }
+.fx-olho-direito { right: 20%; }
+
+/* ===== Sonic ===== */
+.fx-bola-azul {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #64b5f6, #0d47a1);
+  box-shadow: -20px 0 16px rgba(30, 136, 229, 0.6), -40px 0 20px rgba(30, 136, 229, 0.3);
+}
+
+.fx-velocidade {
+  position: absolute;
+  left: 0;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(144, 202, 249, 0.9));
+}
+
+.fx-anel-dourado {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffd400;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #ffb300;
+}
+
+/* ===== The Legend of Zelda ===== */
+.fx-bau {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 64px;
+  height: 40px;
+  border: 3px solid #e0b84a;
+  border-radius: 4px;
+  background: linear-gradient(#8d5524, #5e3816);
+}
+
+.fx-bau-tampa {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -16px;
+  height: 16px;
+  transform-origin: bottom center;
+  border: 3px solid #e0b84a;
+  border-radius: 10px 10px 0 0;
+  background: #7a4a1f;
+}
+
+.fx-bau-fechadura {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 10px;
+  height: 12px;
+  margin-left: -5px;
+  border-radius: 2px;
+  background: #e0b84a;
+}
+
+.fx-raios-luz {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 160px;
+  height: 160px;
+  margin-bottom: -80px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 243, 196, 0.75) 0 10deg, transparent 10deg 30deg);
+  mask: radial-gradient(circle, #000 20%, transparent 70%);
+}
+
+/* ===== Space Invaders ===== */
+.fx-frota {
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  display: flex;
+  gap: 18px;
+}
+
+.fx-invasor {
+  font-size: 1.4rem;
+}
+
+.fx-canhao-nave {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 26px;
+  height: 12px;
+  margin-left: -13px;
+  background: #52d6b4;
+  clip-path: polygon(40% 0, 60% 0, 60% 35%, 100% 35%, 100% 100%, 0 100%, 0 35%, 40% 35%);
+}
+
+.fx-tiro {
+  position: absolute;
+  width: 3px;
+  height: 12px;
+  margin-left: -1.5px;
+  background: #ffffff;
+  box-shadow: 0 0 6px #52d6b4;
+}
+
+/* ===== Among Us ===== */
+.visor.fx-espaco {
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 45%, #fff, transparent),
+    #05070d;
+}
+
+.fx-astronauta {
+  top: 18%;
+  font-size: 2rem;
+}
+
+.fx-frase-espaco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  font: 600 0.85rem "Inter", system-ui, sans-serif;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ===== Pokémon ===== */
+.fx-bola-captura {
+  position: absolute;
+  left: 30%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border: 3px solid #1b1b1b;
+  border-radius: 50%;
+  background: linear-gradient(#e53935 0 46%, #1b1b1b 46% 54%, #f5f5f5 54%);
+}
+
+.fx-bola-botao {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 3px solid #1b1b1b;
+  border-radius: 50%;
+  background: #f5f5f5;
+}
