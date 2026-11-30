@@ -59,6 +59,15 @@ body {
   color: var(--verde-claro);
 }
 
+.topo h1 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+  letter-spacing: 0.04em;
+}
+
 .modo {
   padding: 6px 12px;
   border: 1px solid var(--verde-agua);
@@ -102,6 +111,12 @@ body {
   font-weight: 600;
   color: var(--texto);
   word-break: break-all;
+}
+
+/* Mensagens de erro são texto, então ficam menores e avermelhadas */
+.visor-resultado.erro {
+  font-size: 1.2rem;
+  color: var(--vermelho-suave);
 }
 
 /* ===== Teclado: grade de 5 colunas ===== */
