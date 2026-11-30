@@ -34,12 +34,37 @@ body {
 
 /* ===== Corpo da calculadora ===== */
 .calculadora {
+  position: relative; /* o histórico se posiciona em relação a ela */
   width: 100%;
   max-width: 400px;
   padding: 20px;
   border-radius: 24px;
   background: var(--marinho);
   box-shadow: var(--sombra);
+}
+
+.topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icone:hover {
+  background: var(--marinho-claro);
+  color: var(--verde-claro);
 }
 
 .topo {
@@ -107,6 +132,8 @@ body {
 }
 
 .visor-resultado {
+  min-height: 1.2em; /* não "encolhe" o visor quando a prévia fica em branco */
+  line-height: 1.2;
   font-size: 2.4rem;
   font-weight: 600;
   color: var(--texto);
@@ -117,6 +144,112 @@ body {
 .visor-resultado.erro {
   font-size: 1.2rem;
   color: var(--vermelho-suave);
+}
+
+/* Prévia enquanto digita: o resultado aparece mais apagado até apertar "=" */
+.visor-resultado.previa {
+  color: var(--texto-suave);
+  opacity: 0.7;
+}
+
+/* ===== Histórico ===== */
+.historico {
+  position: absolute;
+  inset: 74px 20px 20px; /* cobre visor e teclado, deixa o topo à mostra */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: surgir 0.18s ease-out;
+}
+
+.historico[hidden] {
+  display: none;
+}
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.historico-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.historico-topo h2 {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.link {
+  border: none;
+  background: none;
+  color: var(--vermelho-suave);
+  font: 500 0.8rem "Inter", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.historico-lista {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.historico-lista button {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--marinho);
+  color: var(--texto);
+  font-family: "JetBrains Mono", monospace;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.historico-lista button:hover {
+  background: var(--marinho-claro);
+}
+
+.historico-lista .conta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  word-break: break-all;
+}
+
+.historico-lista .valor {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--verde-claro);
+  word-break: break-all;
+}
+
+.historico-vazio {
+  margin: auto;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.historico-vazio[hidden] {
+  display: none;
 }
 
 /* ===== Teclado: grade de 5 colunas ===== */
@@ -141,12 +274,18 @@ body {
   background: #2c4d7a;
 }
 
-.tecla:active {
+/* .pressionada é colocada pelo JavaScript quando a tecla vem do teclado físico */
+.tecla:active,
+.tecla.pressionada {
   transform: scale(0.96);
+  filter: brightness(1.25);
 }
 
 .tecla:focus-visible,
-.modo:focus-visible {
+.modo:focus-visible,
+.icone:focus-visible,
+.link:focus-visible,
+.historico-lista button:focus-visible {
   outline: 2px solid var(--verde-claro);
   outline-offset: 2px;
 }

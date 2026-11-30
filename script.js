@@ -238,6 +238,22 @@ function atualizarVisor(resultado) {
   if (resultado !== undefined) elResultado.textContent = resultado;
 }
 
+// Enquanto a pessoa digita, mostra o resultado "em prévia" se a conta já fizer sentido
+function mostrarPrevia() {
+  elResultado.classList.remove("erro");
+  if (!estado.expressao) {
+    elResultado.classList.remove("previa");
+    return atualizarVisor("0");
+  }
+  elResultado.classList.add("previa");
+  try {
+    atualizarVisor(formatar(calcularExpressao(estado.expressao)));
+  } catch {
+    // Conta ainda incompleta (ex.: "2+") ou inválida (ex.: "1÷0"): a prévia fica em branco
+    atualizarVisor("");
+  }
+}
+
 function inserir(texto) {
   const ehOperador = ["+", "−", "×", "÷", "^", "^2", "!", "%"].includes(texto);
 
@@ -248,7 +264,7 @@ function inserir(texto) {
   }
 
   estado.expressao += texto;
-  atualizarVisor();
+  mostrarPrevia();
 }
 
 function apagar() {
@@ -257,23 +273,27 @@ function apagar() {
   // Apaga "sin(", "Ans" etc. de uma vez, e não letra por letra
   const pedaco = ["sin(", "cos(", "tan(", "log(", "ln(", "√(", "Ans"].find((p) => estado.expressao.endsWith(p));
   estado.expressao = estado.expressao.slice(0, -(pedaco?.length ?? 1));
-  atualizarVisor();
+  mostrarPrevia();
 }
 
 function limpar() {
   estado.expressao = "";
   estado.acabouDeCalcular = false;
+  elResultado.classList.remove("erro", "previa");
   atualizarVisor("0");
 }
 
 function calcular() {
-  if (!estado.expressao) return;
+  if (!estado.expressao || estado.acabouDeCalcular) return;
+  elResultado.classList.remove("previa");
 
   try {
     const resultado = calcularExpressao(estado.expressao);
+    const texto = formatar(resultado);
     estado.ans = resultado;
-    atualizarVisor(formatar(resultado));
+    atualizarVisor(texto);
     elResultado.classList.remove("erro");
+    adicionarAoHistorico(estado.expressao, texto, resultado);
   } catch (erro) {
     if (!(erro instanceof ErroDeCalculo)) throw erro;
     atualizarVisor(erro.message);
@@ -287,16 +307,164 @@ function alternarAngulo() {
   elModo.textContent = estado.angulo;
 }
 
-// Um único "ouvinte" para todos os botões (delegação de eventos)
+// -------------------------------------------------------------
+// 5. Histórico: guarda as últimas 20 contas no próprio navegador
+// -------------------------------------------------------------
+const CHAVE_HISTORICO = "calcfx:historico";
+const LIMITE_HISTORICO = 20;
+
+const elHistorico = document.getElementById("historico");
+const elLista = document.getElementById("historico-lista");
+const elVazio = document.getElementById("historico-vazio");
+const elBotaoHistorico = document.querySelector("[data-acao='abrir-historico']");
+
+// O localStorage pode falhar (aba anônima, armazenamento bloqueado).
+// Nesse caso o histórico só não é salvo; a calculadora continua funcionando.
+function lerHistorico() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_HISTORICO));
+    return Array.isArray(salvo) ? salvo : [];
+  } catch {
+    return [];
+  }
+}
+
+function salvarHistorico() {
+  try {
+    localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(historico));
+  } catch {
+    // sem armazenamento disponível: segue só na memória
+  }
+}
+
+let historico = lerHistorico();
+
+function adicionarAoHistorico(conta, resultado, valor) {
+  historico.unshift({ conta, resultado, valor });
+  historico = historico.slice(0, LIMITE_HISTORICO);
+  salvarHistorico();
+  desenharHistorico();
+}
+
+function desenharHistorico() {
+  const itens = historico.map((item, indice) => {
+    const li = document.createElement("li");
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.dataset.indice = indice;
+    botao.setAttribute("aria-label", `${item.conta} igual a ${item.resultado}. Usar esta conta`);
+
+    // textContent (e não innerHTML) para nunca interpretar texto como HTML
+    const conta = document.createElement("span");
+    conta.className = "conta";
+    conta.textContent = item.conta;
+    const valor = document.createElement("span");
+    valor.className = "valor";
+    valor.textContent = `= ${item.resultado}`;
+
+    botao.append(conta, valor);
+    li.append(botao);
+    return li;
+  });
+
+  elLista.replaceChildren(...itens);
+  elVazio.hidden = historico.length > 0;
+}
+
+function usarDoHistorico(indice) {
+  const item = historico[indice];
+  if (!item) return;
+  estado.expressao = item.conta;
+  estado.ans = item.valor;
+  estado.acabouDeCalcular = true;
+  elResultado.classList.remove("erro", "previa");
+  atualizarVisor(item.resultado);
+  fecharHistorico();
+}
+
+function abrirHistorico() {
+  elHistorico.hidden = false;
+  elBotaoHistorico.setAttribute("aria-expanded", "true");
+  elHistorico.querySelector("[data-acao='fechar-historico']").focus();
+}
+
+function fecharHistorico() {
+  elHistorico.hidden = true;
+  elBotaoHistorico.setAttribute("aria-expanded", "false");
+  elBotaoHistorico.focus();
+}
+
+function limparHistorico() {
+  historico = [];
+  salvarHistorico();
+  desenharHistorico();
+}
+
+// -------------------------------------------------------------
+// 6. Cliques: um único "ouvinte" para todos os botões (delegação de eventos)
+// -------------------------------------------------------------
+const acoes = {
+  limpar,
+  apagar,
+  calcular,
+  "alternar-angulo": alternarAngulo,
+  "abrir-historico": () => (elHistorico.hidden ? abrirHistorico() : fecharHistorico()),
+  "fechar-historico": fecharHistorico,
+  "limpar-historico": limparHistorico,
+};
+
 document.querySelector(".calculadora").addEventListener("click", (evento) => {
   const botao = evento.target.closest("button");
   if (!botao) return;
 
-  if (botao.dataset.inserir !== undefined) {
-    elResultado.classList.remove("erro");
-    return inserir(botao.dataset.inserir);
-  }
-
-  const acoes = { limpar, apagar, calcular, "alternar-angulo": alternarAngulo };
+  if (botao.dataset.indice !== undefined) return usarDoHistorico(Number(botao.dataset.indice));
+  if (botao.dataset.inserir !== undefined) return inserir(botao.dataset.inserir);
   acoes[botao.dataset.acao]?.();
 });
+
+// -------------------------------------------------------------
+// 7. Teclado do computador
+// -------------------------------------------------------------
+const ATALHOS = {
+  "+": "+", "-": "−", "*": "×", "x": "×", "/": "÷", "^": "^",
+  "(": "(", ")": ")", ".": ".", ",": ".", "!": "!", "%": "%",
+  "p": "π", "e": "e", "a": "Ans",
+  "s": "sin(", "c": "cos(", "t": "tan(", "l": "ln(", "g": "log(", "r": "√(",
+};
+
+// Dá o mesmo "aperto" visual no botão da tela quando a tecla vem do teclado
+function piscar(botao) {
+  botao.classList.add("pressionada");
+  setTimeout(() => botao.classList.remove("pressionada"), 120);
+}
+
+document.addEventListener("keydown", (evento) => {
+  // Não atrapalha atalhos do navegador como Ctrl+C ou Ctrl+R
+  if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+  // Nem a digitação em campos de formulário (como o seletor de efeitos)
+  if (evento.target instanceof Element && evento.target.closest("select, input, textarea")) return;
+
+  const tecla = evento.key;
+
+  if (tecla === "Escape" && !elHistorico.hidden) {
+    evento.preventDefault();
+    return fecharHistorico();
+  }
+
+  let botao;
+  const valor = /^\d$/.test(tecla) ? tecla : ATALHOS[tecla.toLowerCase()];
+
+  if (valor !== undefined) botao = document.querySelector(`[data-inserir="${valor}"]`);
+  else if (tecla === "Enter" || tecla === "=") botao = document.querySelector("[data-acao='calcular']");
+  else if (tecla === "Backspace") botao = document.querySelector("[data-acao='apagar']");
+  else if (tecla === "Escape" || tecla === "Delete") botao = document.querySelector("[data-acao='limpar']");
+  else return;
+
+  // Evita que o Enter também "clique" no botão que estiver focado
+  evento.preventDefault();
+  if (!elHistorico.hidden) fecharHistorico();
+  botao.click();
+  piscar(botao);
+});
+
+desenharHistorico();

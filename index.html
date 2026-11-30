@@ -17,9 +17,27 @@
 
     <header class="topo">
       <h1>Calc <span>FX</span> <small>calculadora científica</small></h1>
-      <!-- Alterna entre graus (DEG) e radianos (RAD) nas funções sin, cos e tan -->
-      <button class="modo" type="button" data-acao="alternar-angulo" aria-label="Alternar entre graus e radianos">DEG</button>
+      <div class="topo-acoes">
+        <button class="icone" type="button" data-acao="abrir-historico" aria-label="Abrir histórico" aria-expanded="false" title="Histórico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/>
+          </svg>
+        </button>
+        <!-- Alterna entre graus (DEG) e radianos (RAD) nas funções sin, cos e tan -->
+        <button class="modo" type="button" data-acao="alternar-angulo" aria-label="Alternar entre graus e radianos">DEG</button>
+      </div>
     </header>
+
+    <!-- Histórico: fica por cima do teclado quando aberto -->
+    <section class="historico" id="historico" aria-label="Histórico de contas" hidden>
+      <div class="historico-topo">
+        <h2>Histórico</h2>
+        <button type="button" class="link" data-acao="limpar-historico">Limpar</button>
+        <button type="button" class="icone" data-acao="fechar-historico" aria-label="Fechar histórico">✕</button>
+      </div>
+      <ol class="historico-lista" id="historico-lista"></ol>
+      <p class="historico-vazio" id="historico-vazio">Suas contas vão aparecer aqui.</p>
+    </section>
 
     <!-- Visor: a linha de cima mostra a expressão, a de baixo o resultado -->
     <section class="visor" aria-live="polite">
