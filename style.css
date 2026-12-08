@@ -152,6 +152,61 @@ body {
   opacity: 0.7;
 }
 
+/* ===== Memória e copiar ===== */
+.barra-memoria {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: -6px 0 12px;
+}
+
+.memoria-valor {
+  margin-right: auto;
+  font: 500 0.8rem "JetBrains Mono", monospace;
+  color: var(--verde-claro);
+}
+
+.pilula {
+  padding: 5px 11px;
+  border: 1px solid var(--marinho-claro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-suave);
+  font: 500 0.78rem "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pilula:hover {
+  background: var(--marinho-claro);
+  color: var(--texto);
+}
+
+.pilula:active {
+  transform: scale(0.96);
+}
+
+.pilula:focus-visible {
+  outline: 2px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
+/* Tecla 2nd ligada: ela acende e sin/cos/tan mostram a inversa */
+.tecla.funcao[aria-pressed="true"] {
+  background: var(--verde-agua);
+  color: #fff;
+}
+
+.tecla .inversa,
+.teclado.segunda [data-segunda] .normal {
+  display: none;
+}
+
+.teclado.segunda [data-segunda] .inversa {
+  display: inline;
+}
+
 /* ===== Histórico ===== */
 .historico {
   position: absolute;

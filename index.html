@@ -67,15 +67,32 @@
       <div class="visor-resultado" id="resultado">0</div>
     </section>
 
+    <!-- Memória (fica fora do visor, onde os efeitos desenham) e copiar o resultado -->
+    <div class="barra-memoria">
+      <span class="memoria-valor" id="memoria" hidden></span>
+      <button type="button" class="pilula" data-acao="memoria-limpar" aria-label="limpar a memória">MC</button>
+      <button type="button" class="pilula" data-inserir="M" aria-label="usar o valor da memória">MR</button>
+      <button type="button" class="pilula" data-acao="memoria-somar" aria-label="somar o resultado na memória">M+</button>
+      <button type="button" class="pilula" data-acao="memoria-subtrair" aria-label="subtrair o resultado da memória">M−</button>
+      <button type="button" class="pilula" data-acao="copiar">Copiar</button>
+    </div>
+
     <!--
       Cada botão diz o que faz por um atributo data-*:
         data-inserir -> texto que entra na expressão
+        data-segunda -> o que entra quando a tecla 2nd está ligada
         data-acao    -> uma ação especial (limpar, apagar, calcular...)
     -->
     <section class="teclado">
-      <button type="button" class="tecla funcao" data-inserir="sin(" aria-label="seno">sin</button>
-      <button type="button" class="tecla funcao" data-inserir="cos(" aria-label="cosseno">cos</button>
-      <button type="button" class="tecla funcao" data-inserir="tan(" aria-label="tangente">tan</button>
+      <button type="button" class="tecla funcao" data-acao="segunda" aria-pressed="false" aria-label="segunda função: sin, cos e tan viram as inversas">2nd</button>
+      <button type="button" class="tecla funcao" data-inserir="abs(" aria-label="valor absoluto">|x|</button>
+      <button type="button" class="tecla funcao" data-inserir="⁻¹" aria-label="inverso, 1 dividido por x">x⁻¹</button>
+      <button type="button" class="tecla funcao" data-inserir="ˣ√" aria-label="raiz de índice x: digite o índice antes, como 3 ˣ√ 8">ˣ√y</button>
+      <button type="button" class="tecla funcao" data-inserir="E" aria-label="vezes 10 elevado a, notação científica">EXP</button>
+
+      <button type="button" class="tecla funcao" data-inserir="sin(" data-segunda="sin⁻¹(" data-nome="seno" data-nome-segunda="arco seno" aria-label="seno"><span class="normal">sin</span><span class="inversa">sin⁻¹</span></button>
+      <button type="button" class="tecla funcao" data-inserir="cos(" data-segunda="cos⁻¹(" data-nome="cosseno" data-nome-segunda="arco cosseno" aria-label="cosseno"><span class="normal">cos</span><span class="inversa">cos⁻¹</span></button>
+      <button type="button" class="tecla funcao" data-inserir="tan(" data-segunda="tan⁻¹(" data-nome="tangente" data-nome-segunda="arco tangente" aria-label="tangente"><span class="normal">tan</span><span class="inversa">tan⁻¹</span></button>
       <button type="button" class="tecla funcao" data-inserir="ln(" aria-label="logaritmo natural">ln</button>
       <button type="button" class="tecla funcao" data-inserir="log(" aria-label="logaritmo na base 10">log</button>
 

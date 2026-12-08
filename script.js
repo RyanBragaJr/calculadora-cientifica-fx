@@ -12,6 +12,7 @@ const estado = {
   ans: 0,              // último resultado (botão Ans)
   angulo: "DEG",       // DEG = graus, RAD = radianos
   acabouDeCalcular: false,
+  memoria: 0,          // M+ M− MR MC
 };
 
 const elExpressao = document.getElementById("expressao");
@@ -25,8 +26,9 @@ class ErroDeCalculo extends Error {}
 // 1. Tokenizador: quebra o texto em pedaços com significado
 //    "2×sin(30)" -> [2] [×] [sin] [(] [30] [)]
 // -------------------------------------------------------------
-const FUNCOES = ["sin", "cos", "tan", "ln", "log", "√"];
-const CONSTANTES = ["π", "e", "Ans"];
+// As inversas vêm antes de "sin", "cos" e "tan" porque começam com o mesmo texto
+const FUNCOES = ["sin⁻¹", "cos⁻¹", "tan⁻¹", "sin", "cos", "tan", "ln", "log", "abs", "√"];
+const CONSTANTES = ["π", "e", "Ans", "M"];
 
 function tokenizar(texto) {
   const tokens = [];
@@ -38,10 +40,11 @@ function tokenizar(texto) {
 
     if (c === " ") { i++; continue; }
 
-    const numero = resto.match(/^(\d+\.?\d*|\.\d+)/);
+    // Aceita notação científica da tecla EXP: 2E5, 1.5E−3
+    const numero = resto.match(/^(\d+\.?\d*|\.\d+)(E[+−-]?\d+)?/);
     if (numero) {
       if (resto[numero[0].length] === ".") throw new ErroDeCalculo("Número inválido");
-      tokens.push({ tipo: "numero", valor: parseFloat(numero[0]) });
+      tokens.push({ tipo: "numero", valor: parseFloat(numero[0].replace("−", "-")) });
       i += numero[0].length;
       continue;
     }
@@ -52,6 +55,9 @@ function tokenizar(texto) {
     const constante = CONSTANTES.find((k) => resto.startsWith(k));
     if (constante) { tokens.push({ tipo: "constante", valor: constante }); i += constante.length; continue; }
 
+    // ˣ√ é a raiz de índice n (3ˣ√8 = 2) e ⁻¹ é o inverso (4⁻¹ = 0.25); os dois têm 2 caracteres
+    if (resto.startsWith("ˣ√")) { tokens.push({ tipo: "operador", valor: "ˣ√" }); i += 2; continue; }
+    if (resto.startsWith("⁻¹")) { tokens.push({ tipo: "posfixo", valor: "⁻¹" }); i += 2; continue; }
     if ("+−-×*÷/^".includes(c)) { tokens.push({ tipo: "operador", valor: normalizar(c) }); i++; continue; }
     if ("!%".includes(c)) { tokens.push({ tipo: "posfixo", valor: c }); i++; continue; }
     if (c === "(") { tokens.push({ tipo: "abre" }); i++; continue; }
@@ -124,21 +130,24 @@ function calcularExpressao(texto) {
     return potencia();
   }
 
-  // potência é resolvida da direita para a esquerda: 2^3^2 = 2^9
+  // potência e raiz de índice n, resolvidas da direita para a esquerda: 2^3^2 = 2^9
   function potencia() {
     const base = posfixo();
-    if (atual()?.tipo === "operador" && atual().valor === "^") {
-      avancar();
-      return Math.pow(base, unario());
+    if (atual()?.tipo === "operador" && ["^", "ˣ√"].includes(atual().valor)) {
+      const op = avancar().valor;
+      const direita = unario();
+      return op === "^" ? Math.pow(base, direita) : raiz(base, direita);
     }
     return base;
   }
 
-  // fatorial (5!) e porcentagem (50%)
+  // fatorial (5!), porcentagem (50%) e inverso (4⁻¹)
   function posfixo() {
     let valor = primario();
     while (atual()?.tipo === "posfixo") {
-      valor = avancar().valor === "!" ? fatorial(valor) : valor / 100;
+      const op = avancar().valor;
+      if (op === "⁻¹" && valor === 0) throw new ErroDeCalculo("Divisão por zero");
+      valor = op === "!" ? fatorial(valor) : op === "%" ? valor / 100 : 1 / valor;
     }
     return valor;
   }
@@ -149,7 +158,7 @@ function calcularExpressao(texto) {
     if (!t) throw new ErroDeCalculo("Conta incompleta");
 
     if (t.tipo === "numero") return t.valor;
-    if (t.tipo === "constante") return { "π": Math.PI, "e": Math.E, "Ans": estado.ans }[t.valor];
+    if (t.tipo === "constante") return { "π": Math.PI, "e": Math.E, "Ans": estado.ans, "M": estado.memoria }[t.valor];
 
     if (t.tipo === "abre") {
       const valor = expressao();
@@ -203,7 +212,24 @@ function aplicarFuncao(nome, x) {
     case "√":
       if (x < 0) throw new ErroDeCalculo("Raiz de número negativo");
       return Math.sqrt(x);
+    case "abs":
+      return Math.abs(x);
+    case "sin⁻¹":
+    case "cos⁻¹":
+    case "tan⁻¹": {
+      if (nome !== "tan⁻¹" && Math.abs(x) > 1) throw new ErroDeCalculo("Só aceita valores de −1 a 1");
+      const angulo = { "sin⁻¹": Math.asin, "cos⁻¹": Math.acos, "tan⁻¹": Math.atan }[nome](x);
+      return estado.angulo === "DEG" ? (angulo * 180) / Math.PI : angulo;
+    }
   }
+}
+
+// Raiz de índice n: 3ˣ√8 = 2. Raiz ímpar de negativo existe (3ˣ√−8 = −2); par não.
+function raiz(indice, x) {
+  if (indice === 0) throw new ErroDeCalculo("Raiz de índice zero");
+  if (x >= 0) return Math.pow(x, 1 / indice);
+  if (Number.isInteger(indice) && indice % 2 !== 0) return -Math.pow(-x, 1 / indice);
+  throw new ErroDeCalculo("Raiz par de número negativo");
 }
 
 function fatorial(n) {
@@ -255,7 +281,7 @@ function mostrarPrevia() {
 }
 
 function inserir(texto) {
-  const ehOperador = ["+", "−", "×", "÷", "^", "^2", "!", "%"].includes(texto);
+  const ehOperador = ["+", "−", "×", "÷", "^", "^2", "!", "%", "ˣ√", "⁻¹"].includes(texto);
 
   // Depois do "=": operador continua a conta com Ans, o resto começa uma conta nova
   if (estado.acabouDeCalcular) {
@@ -271,7 +297,9 @@ function apagar() {
   if (estado.acabouDeCalcular) return limpar();
 
   // Apaga "sin(", "Ans" etc. de uma vez, e não letra por letra
-  const pedaco = ["sin(", "cos(", "tan(", "log(", "ln(", "√(", "Ans"].find((p) => estado.expressao.endsWith(p));
+  const pedaco = ["sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "sin(", "cos(", "tan(", "log(", "ln(", "abs(", "√(", "ˣ√", "⁻¹", "Ans"].find((p) =>
+    estado.expressao.endsWith(p),
+  );
   estado.expressao = estado.expressao.slice(0, -(pedaco?.length ?? 1));
   mostrarPrevia();
 }
@@ -314,6 +342,56 @@ function calcular() {
 function alternarAngulo() {
   estado.angulo = estado.angulo === "DEG" ? "RAD" : "DEG";
   elModo.textContent = estado.angulo;
+}
+
+// 2nd: a próxima tecla sin/cos/tan vira a inversa (sin⁻¹...), como o SHIFT das calculadoras
+const elTeclado = document.querySelector(".teclado");
+const elSegunda = document.querySelector("[data-acao='segunda']");
+
+function alternarSegunda(ligar = !elTeclado.classList.contains("segunda")) {
+  elTeclado.classList.toggle("segunda", ligar);
+  elSegunda.setAttribute("aria-pressed", String(ligar));
+  for (const botao of elTeclado.querySelectorAll("[data-segunda]")) {
+    botao.setAttribute("aria-label", ligar ? botao.dataset.nomeSegunda : botao.dataset.nome);
+  }
+}
+
+// Memória: M+ e M− somam/subtraem o resultado da conta do visor (que vira resultado, como no "=")
+const elMemoria = document.getElementById("memoria");
+
+function guardarNaMemoria(sinal) {
+  try {
+    const valor = estado.expressao && !estado.acabouDeCalcular ? calcularExpressao(estado.expressao) : estado.ans;
+    estado.memoria += sinal * valor;
+    estado.ans = valor;
+    estado.acabouDeCalcular = true;
+    elResultado.classList.remove("previa", "erro");
+    atualizarVisor(formatar(valor));
+  } catch (erro) {
+    if (!(erro instanceof ErroDeCalculo)) throw erro;
+    elResultado.classList.remove("previa");
+    elResultado.classList.add("erro");
+    atualizarVisor(erro.message);
+  }
+  mostrarMemoria();
+}
+
+function mostrarMemoria() {
+  elMemoria.hidden = estado.memoria === 0;
+  elMemoria.textContent = `M = ${formatar(estado.memoria)}`;
+}
+
+// Copia o número do visor (mensagens de erro e prévia vazia não são copiadas)
+async function copiarResultado(botao) {
+  const texto = elResultado.textContent;
+  if (!texto || elResultado.classList.contains("erro")) return;
+  try {
+    await navigator.clipboard.writeText(texto);
+    botao.textContent = "Copiado!";
+  } catch {
+    botao.textContent = "Não deu";
+  }
+  setTimeout(() => (botao.textContent = "Copiar"), 1200);
 }
 
 // -------------------------------------------------------------
@@ -420,6 +498,15 @@ const acoes = {
   "abrir-historico": () => (elHistorico.hidden ? abrirHistorico() : fecharHistorico()),
   "fechar-historico": fecharHistorico,
   "limpar-historico": limparHistorico,
+  segunda: () => alternarSegunda(),
+  "memoria-limpar": () => {
+    estado.memoria = 0;
+    mostrarMemoria();
+    if (!estado.acabouDeCalcular) mostrarPrevia(); // uma conta com M na tela é recalculada
+  },
+  "memoria-somar": () => guardarNaMemoria(1),
+  "memoria-subtrair": () => guardarNaMemoria(-1),
+  copiar: copiarResultado,
 };
 
 document.querySelector(".calculadora").addEventListener("click", (evento) => {
@@ -430,8 +517,12 @@ document.querySelector(".calculadora").addEventListener("click", (evento) => {
   window.CalcFX?.pular();
 
   if (botao.dataset.indice !== undefined) return usarDoHistorico(Number(botao.dataset.indice));
-  if (botao.dataset.inserir !== undefined) return inserir(botao.dataset.inserir);
-  acoes[botao.dataset.acao]?.();
+  if (botao.dataset.inserir !== undefined) {
+    const inversa = elTeclado.classList.contains("segunda") && botao.dataset.segunda;
+    if (inversa) alternarSegunda(false);
+    return inserir(inversa || botao.dataset.inserir);
+  }
+  acoes[botao.dataset.acao]?.(botao);
 });
 
 // -------------------------------------------------------------
@@ -440,7 +531,7 @@ document.querySelector(".calculadora").addEventListener("click", (evento) => {
 const ATALHOS = {
   "+": "+", "-": "−", "*": "×", "x": "×", "/": "÷", "^": "^",
   "(": "(", ")": ")", ".": ".", ",": ".", "!": "!", "%": "%",
-  "p": "π", "e": "e", "a": "Ans",
+  "p": "π", "e": "e", "a": "Ans", "m": "M",
   "s": "sin(", "c": "cos(", "t": "tan(", "l": "ln(", "g": "log(", "r": "√(",
 };
 
