@@ -1900,3 +1900,120 @@
   color: #fff;
   -webkit-text-stroke: 1px #000;
 }
+
+/* ===== O Iluminado: carpete de hexágonos e o resultado vindo do fim do corredor ===== */
+.visor.fx-carpete {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 34%, #b5401a 35% 44%, transparent 45%) 0 0 / 40px 40px,
+    linear-gradient(60deg, #6b2410 25%, transparent 25% 75%, #6b2410 75%) 0 0 / 40px 70px,
+    #d9641e;
+}
+
+.visor.fx-carpete .visor-resultado {
+  transform-origin: 70% 50%;
+  color: #fff3e0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== Seven: chuva cinza e a caixa ===== */
+.visor.fx-chuva-cinza {
+  background: repeating-linear-gradient(105deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 9px), #1c1f22;
+}
+
+.fx-caixa {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 2.6rem;
+  transform: translate(-50%, -160%);
+}
+
+.fx-pergunta {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  font: italic 0.85rem "JetBrains Mono", monospace;
+  color: #c9c9c9;
+}
+
+/* ===== Chainsaw Man: as duas metades do visor ===== */
+.fx-metade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: repeating-linear-gradient(45deg, #1b1b1b 0 10px, #232323 10px 20px);
+}
+
+.fx-metade-cima {
+  top: 0;
+  border-bottom: 2px solid #ff7a00;
+}
+
+.fx-metade-baixo {
+  bottom: 0;
+  border-top: 2px solid #ff7a00;
+}
+
+.fx-serra {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+  font-size: 2rem;
+  transform: translate(-40px, -50%);
+}
+
+/* ===== Bleach: corte em meia-lua ===== */
+.fx-meia-lua {
+  position: absolute;
+  left: 20%;
+  top: 10%;
+  width: 60%;
+  height: 80%;
+  border-radius: 50%;
+  border-right: 14px solid #000;
+  /* o miolo preto some no visor escuro, então a borda vermelha é que desenha o corte */
+  box-shadow: 5px 0 0 0 #ff4d5a, 10px 0 22px 6px rgba(230, 57, 70, 0.75);
+}
+
+.visor.fx-reiatsu .visor-resultado {
+  text-shadow: 0 0 10px rgba(230, 57, 70, 0.8);
+}
+
+/* ===== God of War: machado e resultado congelado ===== */
+.fx-machado {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  font-size: 2.4rem;
+  transform: translate(0, -50%);
+}
+
+.visor.fx-gelo {
+  box-shadow: inset 0 0 0 2px #7cc4ff, inset 0 0 30px rgba(124, 196, 255, 0.45);
+}
+
+.visor.fx-gelo .visor-resultado {
+  color: #d8f1ff;
+  text-shadow: 0 0 12px #7cc4ff;
+}
+
+/* ===== The Last of Us: noite e vagalumes ===== */
+.visor.fx-noite {
+  background: #0a1410;
+}
+
+.visor.fx-noite .visor-resultado {
+  color: #f9f871;
+  text-shadow: 0 0 14px rgba(249, 248, 113, 0.8);
+}
+
+.fx-vagalume {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f9f871;
+  box-shadow: 0 0 8px 3px rgba(249, 248, 113, 0.7);
+}

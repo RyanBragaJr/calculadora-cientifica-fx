@@ -4,7 +4,7 @@
 
 **Uma calculadora científica que transforma cada resultado num pequeno espetáculo.**
 
-São 71 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, séries, animes e games, todos com animações próprias que você liga e desliga quando quiser.
+São 77 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, séries, animes e games, todos com animações próprias que você liga e desliga quando quiser.
 
 [**▶ Abrir a Calc FX**](https://ryanbragajr.github.io/calculadora-cientifica-fx/)
 
@@ -39,10 +39,10 @@ Ative em **✨ Animações** e escolha o efeito no seletor (ou deixe no 🎲 **A
 | :--- | :--- |
 | **Clássicos** | 🌊 Onda · 🎰 Números rolando · 🧬 Decodificando (Mr. Robot) |
 | **Ação** | ☄️ Meteoro · 🪖 Tanque de guerra · 🏍️ Motocross · 🦖 Dinossauro (Jurassic Park) |
-| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · 🤖 O Exterminador do Futuro · ⚔️ Kill Bill · 🦋 Efeito Borboleta · 🪄 Harry Potter · 🕸️ Homem-Aranha · 🥊 Rocky · 🦈 Tubarão · 🪶 Forrest Gump · 👽 Alien · 🎭 V de Vingança · 🔥 Mad Max · 🚪 Monstros S.A. · 🌃 Blade Runner · 🪨 Indiana Jones · 🧭 Piratas do Caribe · 💍 O Senhor dos Anéis · 🐲 Como Treinar o Seu Dragão · 🏁 Ford vs Ferrari · 🌫️ Ilha do Medo · 🐺 Logan · 🏛️ Gladiador · 🌹 O Poderoso Chefão · 🧼 Clube da Luta · 💸 O Lobo de Wall Street |
+| **Cinema** | 🟩 Matrix · ⚡ De Volta para o Futuro · 🗡️ Star Wars · 🤖 O Exterminador do Futuro · ⚔️ Kill Bill · 🦋 Efeito Borboleta · 🪄 Harry Potter · 🕸️ Homem-Aranha · 🥊 Rocky · 🦈 Tubarão · 🪶 Forrest Gump · 👽 Alien · 🎭 V de Vingança · 🔥 Mad Max · 🚪 Monstros S.A. · 🌃 Blade Runner · 🪨 Indiana Jones · 🧭 Piratas do Caribe · 💍 O Senhor dos Anéis · 🐲 Como Treinar o Seu Dragão · 🏁 Ford vs Ferrari · 🌫️ Ilha do Medo · 🐺 Logan · 🏛️ Gladiador · 🌹 O Poderoso Chefão · 🧼 Clube da Luta · 💸 O Lobo de Wall Street · 🏨 O Iluminado · 📦 Seven |
 | **Séries** | ⚗️ Breaking Bad · 🌀 Rick and Morty · 🐉 Game of Thrones · 💥 The Big Bang Theory · 🕯️ Supernatural · 📰 Narcos · 🖋️ Suits · ⚡ Percy Jackson · 🧢 Peaky Blinders · 🔮 O Mentalista · 🎄 Stranger Things · 💶 La Casa de Papel |
-| **Animes** | 🔥 Dragon Ball Z · 📓 Death Note · 🍥 Naruto · 🌪️ Avatar: A Lenda de Aang · 🏴‍☠️ One Piece · 🌊 Demon Slayer · 🧱 Attack on Titan · 🟣 Jujutsu Kaisen · 🗡️ Berserk · 🌌 Cavaleiros do Zodíaco |
-| **Games** | 🟡 Pac-Man · 🧱 Tetris · 🍄 Super Mario · 🥋 Jogo de luta (Street Fighter) · ⛏️ Minecraft · 🚗 GTA · 💨 Sonic · 🗝️ The Legend of Zelda · 👾 Space Invaders · 🚀 Among Us · 🔴 Pokémon · 🌀 Fortnite · 💣 Counter-Strike · 🐦 Angry Birds · 🐤 Flappy Bird |
+| **Animes** | 🔥 Dragon Ball Z · 📓 Death Note · 🍥 Naruto · 🌪️ Avatar: A Lenda de Aang · 🏴‍☠️ One Piece · 🌊 Demon Slayer · 🧱 Attack on Titan · 🟣 Jujutsu Kaisen · 🗡️ Berserk · 🌌 Cavaleiros do Zodíaco · 🪚 Chainsaw Man · 🌙 Bleach |
+| **Games** | 🟡 Pac-Man · 🧱 Tetris · 🍄 Super Mario · 🥋 Jogo de luta (Street Fighter) · ⛏️ Minecraft · 🚗 GTA · 💨 Sonic · 🗝️ The Legend of Zelda · 👾 Space Invaders · 🚀 Among Us · 🔴 Pokémon · 🌀 Fortnite · 💣 Counter-Strike · 🐦 Angry Birds · 🐤 Flappy Bird · 🪓 God of War · 🔦 The Last of Us |
 | **Surpresas** | 🕳️ Buraco negro (Interestelar) quando você divide por zero, e alguns *easter eggs* escondidos. Tente `6×7` 😉 |
 
 - 🔊 **Sons** opcionais (desligados por padrão), gerados na hora pelo navegador: não há nenhum arquivo de áudio no projeto.
@@ -119,13 +119,13 @@ CalcFX.registrar({
 
 Ideias já anotadas para os próximos lotes:
 
-**Filmes:** Scarface · O Iluminado · Seven · O Silêncio dos Inocentes · Os Bons Companheiros · O Pianista · Laranja Mecânica · Garota Exemplar
+**Filmes:** Scarface · O Silêncio dos Inocentes · Os Bons Companheiros · O Pianista · Laranja Mecânica · Garota Exemplar
 
 **Séries:** Dexter · The Sopranos · O Justiceiro · Hannibal
 
-**Animes:** Hunter x Hunter · Bleach · Chainsaw Man
+**Animes:** Hunter x Hunter
 
-**Games:** The Last of Us · God of War · Free Fire · League of Legends
+**Games:** Free Fire · League of Legends
 
 > As referências a filmes, séries, animes e games são **homenagens** feitas com desenhos e animações próprios. Nenhuma imagem, logo, música ou cena original é usada. Os nomes pertencem aos seus respectivos donos.
 
