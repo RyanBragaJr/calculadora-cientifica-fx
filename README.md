@@ -21,7 +21,9 @@ São 71 efeitos: meteoro, tanque de guerra, dinossauro e homenagens a filmes, s�
 
 ### Calculadora
 - Operações básicas, potência (`xʸ`, `x²`), raiz, fatorial, porcentagem
-- Trigonometria (`sin`, `cos`, `tan`) em **graus ou radianos**
+- Trigonometria (`sin`, `cos`, `tan`) em **graus ou radianos**, e as inversas (`sin⁻¹`, `cos⁻¹`, `tan⁻¹`) pela tecla **2nd**
+- Valor absoluto `|x|`, inverso `x⁻¹`, raiz de qualquer índice (`3ˣ√8` = 2, e `3ˣ√−8` = −2) e notação científica com **EXP** (`2E3` = 2000)
+- **Memória** `MC` `MR` `M+` `M−`, com o valor guardado à mostra, e botão para **copiar o resultado**
 - Logaritmos (`ln`, `log`), constantes `π` e `e`, e o botão **Ans** com o último resultado
 - Multiplicação sem sinal, como no papel: `2π`, `3(4+1)`, `2sin(30)`
 - Parênteses abertos são fechados sozinhos: `√(9+7` dá `4`
