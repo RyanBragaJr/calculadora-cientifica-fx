@@ -2017,3 +2017,113 @@
   background: #f9f871;
   box-shadow: 0 0 8px 3px rgba(249, 248, 113, 0.7);
 }
+
+/* ===== Lista de efeitos ======================================
+   No Chrome e no Edge, abre num cartão no tema da calculadora, com os grupos separados;
+   no Firefox e no Safari fica a lista nativa */
+@supports (appearance: base-select) {
+  .seletor select,
+  .seletor ::picker(select) {
+    appearance: base-select;
+  }
+
+  /* Nome comprido é cortado antes da seta (que fica no rótulo em volta, por cima do select) */
+  .seletor {
+    position: relative;
+    anchor-name: --lista-efeitos;
+    anchor-scope: --lista-efeitos;
+  }
+
+  .seletor select {
+    padding-right: 28px;
+    white-space: nowrap;
+    overflow: clip;
+    overflow-clip-margin: content-box;
+  }
+
+  .seletor select::picker-icon {
+    display: none;
+  }
+
+  .seletor::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 5px);
+    right: 13px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--texto-suave);
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    pointer-events: none;
+    transition: rotate 0.2s ease, top 0.2s ease;
+  }
+
+  .seletor:has(select:open)::after {
+    top: calc(50% - 1px);
+    rotate: 225deg;
+  }
+
+  .seletor ::picker(select) {
+    position-anchor: --lista-efeitos;
+    /* Mais larga que o botão: cresce para a esquerda, para não passar da borda da calculadora */
+    position-area: block-end span-inline-start;
+    min-width: max(220px, anchor-size(width));
+    max-height: min(26rem, 70vh);
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--marinho-claro);
+    border-radius: 14px;
+    background: var(--marinho);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    scrollbar-color: var(--marinho-claro) transparent;
+    scrollbar-width: thin;
+    transition: opacity 0.15s ease, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
+  }
+
+  @starting-style {
+    .seletor select:open::picker(select) {
+      opacity: 0;
+    }
+  }
+
+  .seletor optgroup {
+    padding: 4px 0;
+    background: none;
+    color: var(--texto-suave);
+    font: 600 0.66rem "Inter", system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .seletor option + optgroup,
+  .seletor optgroup + optgroup {
+    margin-top: 4px;
+    border-top: 1px solid var(--marinho-claro);
+  }
+
+  .seletor select option {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: none;
+    color: var(--texto);
+    font: 500 0.8rem "Inter", system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+  }
+
+  .seletor option:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--marinho-claro);
+  }
+
+  .seletor option:checked {
+    color: var(--verde-claro);
+    font-weight: 600;
+  }
+
+  .seletor option::checkmark {
+    color: var(--verde-claro);
+  }
+}
